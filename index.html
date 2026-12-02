@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Prithvi 🎂</title>
+  <style>
+    :root {
+      --bg-1: #090714;
+      --bg-2: #17112e;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --gold: #ffd166;
+      --pink: #ff4d8d;
+      --cyan: #5ce1e6;
+      --text-main: #ffffff;
+      --text-soft: #d5d0eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #241547 0%, var(--bg-2) 40%, var(--bg-1) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Glow Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .orb-1 { width: 260px; height: 260px; background: #ff4d8d; top: -60px; left: -60px; }
+    .orb-2 { width: 280px; height: 280px; background: #5ce1e6; bottom: -80px; right: -60px; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Floating Music Toggle */
+    .music-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .music-toggle:active { transform: scale(0.95); }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 10;
+    }
+
+    .stage { display: none; }
+    .stage.active {
+      display: block;
+      animation: stageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 29px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ff7eb3, #ffd166, #5ce1e6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .big-icon {
+      font-size: 54px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    /* Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d8d, #ff8c42);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255, 77, 141, 0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      color: #1a1205;
+      box-shadow: 0 10px 24px rgba(255, 209, 102, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e5e0fa;
+    }
+
+    .roast-text {
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ff8fa3;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* STAGE 2: BANDI PATANE WALA MINI-GAME */
+    .game-stats {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .stat-val { color: var(--gold); }
+
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: radial-gradient(circle at center, rgba(255, 77, 141, 0.12), rgba(0, 0, 0, 0.42));
+      border: 1.5px dashed rgba(255, 209, 102, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      touch-action: manipulation;
+    }
+
+    .target-btn {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.85), rgba(199, 125, 255, 0.85));
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.4);
+      transition: left 0.22s ease, top 0.22s ease, transform 0.12s ease;
+    }
+    .target-btn:active { transform: scale(0.88); }
+
+    .game-toast {
+      background: rgba(255, 77, 141, 0.16);
+      border: 1px solid rgba(255, 77, 141, 0.4);
+      color: #ffd6e0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .game-over-box {
+      background: rgba(255, 209, 102, 0.1);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* STAGE 3: INTERACTIVE CAKE */
+    .cake-zone {
+      position: relative;
+      height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 18px;
+      margin: 6px 0 18px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .cake-wrap {
+      position: relative;
+      width: 210px;
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .candles {
+      display: flex;
+      gap: 24px;
+      margin-bottom: -4px;
+      z-index: 5;
+    }
+
+    .candle {
+      width: 12px;
+      height: 42px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4d8d 5px, #ff4d8d 10px);
+      border-radius: 4px 4px 0 0;
+      position: relative;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 70%, #fff 10%, #ffd166 50%, #ff5400 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 16px #ff9f1c, 0 0 28px #ff5400;
+      animation: flicker 0.18s infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke.rise {
+      animation: smokeUp 1.1s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.9; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -28px) scale(1.5); }
+    }
+
+    .cake-body {
+      position: relative;
+      width: 190px;
+      height: 92px;
+      display: flex;
+      justify-content: center;
+      transition: transform 0.5s ease;
+    }
+
+    .cake-half {
+      width: 95px;
+      height: 92px;
+      background: linear-gradient(180deg, #5c2c16 0%, #3d1c0d 100%);
+      position: relative;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .cake-left {
+      border-radius: 14px 0 0 10px;
+    }
+    .cake-right {
+      border-radius: 0 14px 10px 0;
+    }
+
+    /* Cream layer in middle */
+    .cake-half::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46px;
+      height: 11px;
+      background: #ff8fab;
+    }
+
+    /* White frosting top */
+    .frosting {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: #fff1e6;
+      border-radius: 14px 0 12px 12px;
+    }
+    .cake-right .frosting {
+      border-radius: 0 14px 12px 12px;
+    }
+
+    .cake-plate {
+      width: 225px;
+      height: 14px;
+      background: linear-gradient(90deg, #b8b8d1, #ffffff, #b8b8d1);
+      border-radius: 999px;
+      margin-top: -2px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Cut animation state */
+    .cake-body.cut .cake-left {
+      transform: translateX(-16px) rotate(-4deg);
+    }
+    .cake-body.cut .cake-right {
+      transform: translateX(16px) rotate(4deg);
+    }
+
+    .cut-line {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 3px;
+      height: 0;
+      background: linear-gradient(180deg, #fff, var(--gold));
+      box-shadow: 0 0 14px #fff;
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
+      transition: height 0.35s ease;
+    }
+    .cut-line.slash {
+      height: 185px;
+    }
+
+    .swipe-hint {
+      position: absolute;
+      top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* STAGE 4: PHOTO & FINAL PURE WISH */
+    .photo-frame-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 6px auto 18px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ff4d8d, #ffd166, #5ce1e6);
+      box-shadow: 0 0 32px rgba(255, 209, 102, 0.35);
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1a1333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .photo-fallback span { font-size: 42px; margin-bottom: 4px; }
+
+    .bday-tag {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff4d8d, #ff8c42);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .wish-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: left;
+      margin: 14px 0 20px;
+    }
+
+    .wish-card p {
+      color: #f4f1ff;
+      font-size: 14.8px;
+      line-height: 1.72;
+      margin-bottom: 12px;
+    }
+    .wish-card p:last-child { margin-bottom: 0; }
+
+    .wish-sign {
+      text-align: right;
+      font-weight: 800;
+      color: var(--gold) !important;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Music Control Button -->
+  <button class="music-toggle" id="music-btn" onclick="toggleMusic()">
+    <span id="music-icon">🔇</span> <span id="music-label">Music Off</span>
+  </button>
+
+  <div class="card">
+    <!-- STAGE 1: INTRO & BAKCHODI CHECK -->
+    <div class="stage active" id="stage-1">
+      <div class="pill">🕛 12:00 AM Birthday Alert</div>
+      <div class="big-icon">🎉</div>
+      <h1>Ruko Zara, Prithvi!</h1>
+      <p>
+        System ne pakda hai ki abhi 12 baje us bande ka birthday shuru hua hai jo poora saal <strong>full bakchodi</strong> karta hai aur party mangne par gayab ho jata hai.
+      </p>
+      <p style="font-size: 13.5px; color: #ffd166;">
+        (Volume thoda badha le, mast birthday music bhi chalega 🎵)
+      </p>
+      <div class="btn-stack">
+        <button class="btn btn-primary" onclick="startJourney()">Haan Bhai, Main Hi Prithvi Hoon 😎</button>
+        <button class="btn btn-ghost" onclick="wrongPerson()">Nahi, Galat Link Khul Gaya</button>
+      </div>
+      <p class="roast-text" id="stage1-roast"></p>
+    </div>
+
+    <!-- STAGE 2: BANDI PATANE WALA FUNNY MINI-GAME -->
+    <div class="stage" id="stage-2">
+      <div class="pill">💘 Special Birthday Mission</div>
+      <h2>Prithvi Ki Bandi Dhundo!</h2>
+      <p style="margin-bottom: 12px;">
+        Roj bolta rehta hai na <em>"bhai koi bandi patwa de"</em>? Le aaj birthday par try kar le! Niche screen par <strong>5 baar tap karke</strong> bandi pakad 👇
+      </p>
+
+      <div class="game-stats">
+        <span>Tries: <span class="stat-val" id="tries-count">0 / 5</span></span>
+        <span>Bandi Pat Gayi: <span class="stat-val" id="score-count">0</span></span>
+      </div>
+
+      <div class="game-arena" id="game-arena">
+        <button class="target-btn" id="bandi-target" onclick="catchAttempt()">👧🏻</button>
+      </div>
+
+      <div class="game-toast" id="game-toast">
+        Tap kar ladki par, dekhte hain aaj kismat chalti hai ya nahi 👀
+      </div>
+
+      <div class="game-over-box hidden" id="game-over-box">
+        <h2 style="font-size: 18px; color: #ffd166; margin-bottom: 6px;">Mission Failed Successfully 😂</h2>
+        <p style="font-size: 14px; margin-bottom: 0; color: #fff;">
+          Score: <strong>0 Bandi, 100% Single</strong>! Chhod bhai, tere naseeb mein abhi sirf hamare saath bakchodi likhi hai. Chal ab cake kaat!
+        </p>
+      </div>
+
+      <button class="btn btn-gold hidden" id="to-cake-btn" onclick="goToCake()">Chalo Ab Cake Kaatein 🎂</button>
+    </div>
+
+    <!-- STAGE 3: INTERACTIVE CAKE (BLOW CANDLES + CUT CAKE) -->
+    <div class="stage" id="stage-3">
+      <div class="pill">🎂 Cake Time</div>
+      <h2 id="cake-title">Pehle Candles Bujhao!</h2>
+      <p id="cake-sub">Aankh band kar, koi achhi si wish maang (bandi ke alawa 😂) aur niche tap karke fook maar!</p>
+
+      <div class="cake-zone" id="cake-zone">
+        <div class="swipe-hint" id="swipe-hint">💨 Candles par tap karo ya niche button dabao</div>
+        <div class="cut-line" id="cut-line"></div>
+
+        <div class="cake-wrap" id="cake-wrap" onclick="handleCakeTap()">
+          <div class="candles">
+            <div class="candle"><div class="flame" id="f1"></div><div class="smoke" id="s1">💨</div></div>
+            <div class="candle"><div class="flame" id="f2"></div><div class="smoke" id="s2">💨</div></div>
+            <div class="candle"><div class="flame" id="f3"></div><div class="smoke" id="s3">💨</div></div>
+          </div>
+          <div class="cake-body" id="cake-body">
+            <div class="cake-half cake-left"><div class="frosting"></div></div>
+            <div class="cake-half cake-right"><div class="frosting"></div></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <div class="btn-stack">
+        <button class="btn btn-primary" id="blow-btn" onclick="blowCandles()">Fook Maaro 💨</button>
+        <button class="btn btn-gold hidden" id="cut-btn" onclick="cutCake()">Cake Kaato 🔪🎂</button>
+        <button class="btn btn-primary hidden" id="to-wish-btn" onclick="goToFinale()">Apna Birthday Message Padh 💌</button>
+      </div>
+    </div>
+
+    <!-- STAGE 4: PHOTO + PURE HEARTFELT GOD BLESS WISH -->
+    <div class="stage" id="stage-4">
+      <div class="pill">✨ Happy Birthday Bhai ✨</div>
+
+      <!-- PRITHVI PHOTO FRAME -->
+      <div class="photo-frame-wrap">
+        <div class="photo-inner">
+          <!-- GitHub par photo ka naam exact prithvi.jpg rakhna -->
+          <img
+            src="prithvi.jpg"
+            alt="Prithvi"
+            onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+          />
+          <div class="photo-fallback" id="photo-fallback">
+            <span>🥳</span>
+            Prithvi
+          </div>
+        </div>
+        <div class="bday-tag">🎂 Birthday Boy</div>
+      </div>
+
+      <h1>Happy Birthday Prithvi!</h1>
+
+      <div class="wish-card">
+        <p><strong>Happy Birthday mere bhai Prithvi! 🎂❤️</strong></p>
+        <p>
+          Mazaak aur bakchodi apni jagah hai, par dil se bataun toh tere jaisa dost milna sach mein bahut badi baat hai. Chahe kaisa bhi din ho, tere saath baithkar hasi-mazaak karne se sab tension gayab ho jati hai.
+        </p>
+        <p>
+          <strong>May God bless you always, bhai! 🙏✨</strong> Bhagwan kare yeh naya saal teri life mein dher saari khushiyan, achhi health, sukoon aur badi kamyabi leke aaye. Jo bhi sapne tune dekhe hain, woh sab poore hon aur tu hamesha aise hi muskurata aur aage badhta rahe.
+        </p>
+        <p>
+          Hamesha khush reh, mast reh... aur haan, aaj ki party pakki rakhna! 😄🍕
+        </p>
+        <p class="wish-sign">— Harsh </p>
+      </div>
+
+      <div class="btn-stack">
+        <button class="btn btn-primary" onclick="burstConfetti(140)">Aur Confetti Udao 🎊</button>
+        <button class="btn btn-ghost" onclick="restartSite()">Shuru Se Phir Dekho 🔁</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. BUILT-IN HAPPY BIRTHDAY MUSIC ENGINE
+       ========================================= */
+    let audioCtx = null;
+    let musicOn = false;
+    let songLoopTimer = null;
+    let activeTimeouts = [];
+
+    // Warm Happy Birthday Melody (Key of F Major)
+    const NOTES = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+      G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+      F3: 174.61, C3: 130.81, Bb3: 233.08, G3: 196.00
+    };
+
+    const HAPPY_BDAY_MELODY = [
+      // Happy Birthday to You
+      { n: 'C4', d: 0.35, b: 'F3' }, { n: 'C4', d: 0.18 }, { n: 'D4', d: 0.55, b: 'F3' },
+      { n: 'C4', d: 0.55 }, { n: 'F4', d: 0.55, b: 'C3' }, { n: 'E4', d: 1.05 },
+      // Happy Birthday to You
+      { n: 'C4', d: 0.35, b: 'C3' }, { n: 'C4', d: 0.18 }, { n: 'D4', d: 0.55, b: 'C3' },
+      { n: 'C4', d: 0.55 }, { n: 'G4', d: 0.55, b: 'F3' }, { n: 'F4', d: 1.05 },
+      // Happy Birthday Dear Prithvi
+      { n: 'C4', d: 0.35, b: 'F3' }, { n: 'C4', d: 0.18 }, { n: 'C5', d: 0.55, b: 'F3' },
+      { n: 'A4', d: 0.55 }, { n: 'F4', d: 0.55, b: 'Bb3' }, { n: 'E4', d: 0.55 }, { n: 'D4', d: 0.95 },
+      // Happy Birthday to You
+      { n: 'Bb4', d: 0.35, b: 'Bb3' }, { n: 'Bb4', d: 0.18 }, { n: 'A4', d: 0.55, b: 'F3' },
+      { n: 'F4', d: 0.55 }, { n: 'G4', d: 0.55, b: 'C3' }, { n: 'F4', d: 1.25, b: 'F3' }
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration, volume = 0.14, type = 'triangle') {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function playSfx(kind) {
+      initAudio();
+      if (kind === 'pop') {
+        playTone(520, 0.12, 0.12, 'sine');
+        setTimeout(() => playTone(740, 0.15, 0.1, 'sine'), 60);
+      } else if (kind === 'fail') {
+        playTone(300, 0.14, 0.12, 'sawtooth');
+        setTimeout(() => playTone(210, 0.22, 0.1, 'sawtooth'), 100);
+      } else if (kind === 'blow') {
+        playTone(180, 0.3, 0.08, 'sine');
+      } else if (kind === 'cheer') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          setTimeout(() => playTone(f, 0.35, 0.13, 'triangle'), idx * 80);
+        });
+      }
+    }
+
+    function clearSongTimers() {
+      activeTimeouts.forEach(t => clearTimeout(t));
+      activeTimeouts = [];
+      if (songLoopTimer) {
+        clearTimeout(songLoopTimer);
+        songLoopTimer = null;
+      }
+    }
+
+    function playBirthdayMelody() {
+      if (!musicOn) return;
+      initAudio();
+      clearSongTimers();
+
+      let offsetMs = 0;
+      HAPPY_BDAY_MELODY.forEach(item => {
+        const t = setTimeout(() => {
+          if (!musicOn) return;
+          playTone(NOTES[item.n], item.d * 1.15, 0.15, 'triangle');
+          // Soft sparkle harmonic
+          playTone(NOTES[item.n] * 2, item.d * 0.6, 0.035, 'sine');
+          if (item.b) {
+            playTone(NOTES[item.b], item.d * 1.6, 0.07, 'sine');
+          }
+        }, offsetMs);
+        activeTimeouts.push(t);
+        offsetMs += item.d * 1000;
+      });
+
+      songLoopTimer = setTimeout(() => {
+        if (musicOn) playBirthdayMelody();
+      }, offsetMs + 900);
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      if (musicOn) {
+        icon.textContent = '🎵';
+        label.textContent = 'Music On';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Music Off';
+      }
+    }
+
+    function toggleMusic() {
+      initAudio();
+      musicOn = !musicOn;
+      updateMusicUI();
+      if (musicOn) {
+        playBirthdayMelody();
+      } else {
+        clearSongTimers();
+      }
+    }
+
+    /* =========================================
+       2. STAGE NAVIGATION & STAGE 1
+       ========================================= */
+    function showStage(num) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById('stage-' + num).classList.add('active');
+    }
+
+    let wrongCount = 0;
+    const wrongLines = [
+      "Jhoot mat bol bhai, tu hi Prithvi hai! Upar wala button daba 😂",
+      "Arey sharma mat, chup-chap upar click kar 😏",
+      "Party bachane ke liye nautanki mat kar Prithvi, upar daba! 👆"
+    ];
+
+    function wrongPerson() {
+      playSfx('fail');
+      document.getElementById('stage1-roast').textContent = wrongLines[wrongCount % wrongLines.length];
+      wrongCount++;
+    }
+
+    function startJourney() {
+      initAudio();
+      if (!musicOn) {
+        musicOn = true;
+        updateMusicUI();
+        playBirthdayMelody();
+      }
+      showStage(2);
+      resetGame();
+    }
+
+    /* =========================================
+       3. STAGE 2: BANDI PATANE WALA MINI-GAME
+       ========================================= */
+    let tries = 0;
+    const MAX_TRIES = 5;
+    const targetEmojis = ['👧🏻', '💃🏻', '👩🏻', '💖', '👧🏽'];
+    const funnyRejections = [
+      "Ouch! 'Bhaiya' bol ke bhaag gayi 😭",
+      "Message 'Seen' par chhod diya bhai 💀",
+      "Boli: Pehle apne doston ko birthday party de 🍕😂",
+      "Direct Friendzone! Rakhi bandhne aa rahi thi 🧵",
+      "Block kar diya bhai! Is janam mein tough lag raha hai 😂"
+    ];
+
+    function moveTargetRandom() {
+      const arena = document.getElementById('game-arena');
+      const target = document.getElementById('bandi-target');
+      const maxX = Math.max(10, arena.clientWidth - 76);
+      const maxY = Math.max(10, arena.clientHeight - 76);
+      const rx = Math.floor(Math.random() * maxX) + 5;
+      const ry = Math.floor(Math.random() * maxY) + 5;
+      target.style.left = rx + 'px';
+      target.style.top = ry + 'px';
+      target.textContent = targetEmojis[tries % targetEmojis.length];
+    }
+
+    function resetGame() {
+      tries = 0;
+      document.getElementById('tries-count').textContent = '0 / 5';
+      document.getElementById('score-count').textContent = '0';
+      document.getElementById('game-toast').textContent = 'Tap kar ladki par, dekhte hain aaj kismat chalti hai ya nahi 👀';
+      document.getElementById('game-over-box').classList.add('hidden');
+      document.getElementById('to-cake-btn').classList.add('hidden');
+      document.getElementById('game-arena').classList.remove('hidden');
+      setTimeout(moveTargetRandom, 50);
+    }
+
+    function catchAttempt() {
+      if (tries >= MAX_TRIES) return;
+      playSfx('fail');
+      document.getElementById('game-toast').textContent = funnyRejections[tries];
+      tries++;
+      document.getElementById('tries-count').textContent = `${tries} / ${MAX_TRIES}`;
+
+      if (tries >= MAX_TRIES) {
+        document.getElementById('game-arena').classList.add('hidden');
+        document.getElementById('game-over-box').classList.remove('hidden');
+        document.getElementById('to-cake-btn').classList.remove('hidden');
+      } else {
+        moveTargetRandom();
+      }
+    }
+
+    /* =========================================
+       4. STAGE 3: CAKE BLOW & CUT
+       ========================================= */
+    let candlesBlown = false;
+    let cakeCut = false;
+    let touchStartY = 0;
+    let touchStartX = 0;
+
+    function goToCake() {
+      playSfx('pop');
+      showStage(3);
+      candlesBlown = false;
+      cakeCut = false;
+
+      // Reset cake visuals
+      ['f1', 'f2', 'f3'].forEach(id => document.getElementById(id).classList.remove('out'));
+      ['s1', 's2', 's3'].forEach(id => document.getElementById(id).classList.remove('rise'));
+      document.getElementById('cake-body').classList.remove('cut');
+      document.getElementById('cut-line').classList.remove('slash');
+
+      document.getElementById('cake-title').textContent = 'Pehle Candles Bujhao!';
+      document.getElementById('cake-sub').textContent = 'Aankh band kar, koi achhi si wish maang (bandi ke alawa 😂) aur fook maar!';
+      document.getElementById('swipe-hint').textContent = '💨 Candles par tap karo ya niche button dabao';
+
+      document.getElementById('blow-btn').classList.remove('hidden');
+      document.getElementById('cut-btn').classList.add('hidden');
+      document.getElementById('to-wish-btn').classList.add('hidden');
+    }
+
+    function handleCakeTap() {
+      if (!candlesBlown) {
+        blowCandles();
+      } else if (!cakeCut) {
+        cutCake();
+      }
+    }
+
+    function blowCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      playSfx('blow');
+
+      ['f1', 'f2', 'f3'].forEach(id => document.getElementById(id).classList.add('out'));
+      ['s1', 's2', 's3'].forEach(id => document.getElementById(id).classList.add('rise'));
+
+      document.getElementById('cake-title').textContent = 'Shabaash! Ab Cake Kaat 🔪';
+      document.getElementById('cake-sub').textContent = 'Cake ke upar ungli swipe kar ya niche wala button daba de!';
+      document.getElementById('swipe-hint').textContent = '🔪 Cake par swipe karo ya tap karo';
+
+      document.getElementById('blow-btn').classList.add('hidden');
+      document.getElementById('cut-btn').classList.remove('hidden');
+    }
+
+    function cutCake() {
+      if (!candlesBlown || cakeCut) return;
+      cakeCut = true;
+      playSfx('cheer');
+
+      document.getElementById('cut-line').classList.add('slash');
+      setTimeout(() => {
+        document.getElementById('cake-body').classList.add('cut');
+        burstConfetti(110);
+      }, 220);
+
+      document.getElementById('cake-title').textContent = 'Happy Birthday Prithvi! 🥳🎂';
+      document.getElementById('cake-sub').textContent = 'Cake kat gaya bhai! Ab chal tera asli birthday message padh le ❤️';
+      document.getElementById('swipe-hint').textContent = '🎉 Cake Cut Successfully!';
+
+      document.getElementById('cut-btn').classList.add('hidden');
+      document.getElementById('to-wish-btn').classList.remove('hidden');
+    }
+
+    // Swipe detection on cake zone
+    const cakeZone = document.getElementById('cake-zone');
+    cakeZone.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    cakeZone.addEventListener('touchmove', (e) => {
+      if (candlesBlown && !cakeCut) {
+        const dx = Math.abs(e.touches[0].clientX - touchStartX);
+        const dy = Math.abs(e.touches[0].clientY - touchStartY);
+        if (dx > 35 || dy > 35) {
+          cutCake();
+        }
+      }
+    }, { passive: true });
+
+    /* =========================================
+       5. STAGE 4: FINALE & RESTART
+       ========================================= */
+    function goToFinale() {
+      playSfx('cheer');
+      showStage(4);
+      burstConfetti(170);
+    }
+
+    function restartSite() {
+      wrongCount = 0;
+      document.getElementById('stage1-roast').textContent = '';
+      showStage(1);
+    }
+
+    /* =========================================
+       6. CONFETTI CANVAS ENGINE
+       ========================================= */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confetti = [];
+    let animRunning = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const palette = ['#ff4d8d', '#ffd166', '#5ce1e6', '#06d6a0', '#c77dff', '#ff8c42', '#ffffff'];
+
+    function burstConfetti(count = 120) {
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * canvas.height * 0.4,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 6 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: Math.random() * 3.8 + 2.6,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 11
+        });
+      }
+      if (!animRunning) {
+        animRunning = true;
+        renderConfetti();
+      }
+    }
+
+    function renderConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const p = confetti[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055;
+        p.angle += p.spin;
+
+        if (p.y > canvas.height + 25) {
+          confetti.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+
+      if (confetti.length > 0) {
+        requestAnimationFrame(renderConfetti);
+      } else {
+        animRunning = false;
+      }
+    }
+  </script>
+</body>
+</html>
